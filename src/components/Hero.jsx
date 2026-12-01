@@ -7,6 +7,12 @@ import { ease } from './Reveal'
 
 const words = 'Concept to working AI product, in weeks, not months.'.split(' ')
 
+// words that get colour + an underline. weeks = green (good), months = red (bad)
+const highlights = {
+  'weeks,': { color: 'rgb(31 74 56)', delay: 1.1 },
+  'months.': { color: '#b23a2c', delay: 1.5 },
+}
+
 export default function Hero({ ready, onOpen }) {
   let w = 0
   return (
@@ -37,27 +43,29 @@ export default function Hero({ ready, onOpen }) {
               <span key={li} className="block">
                 {line.map((word) => {
                   const i = w++
-                  const green = word === 'weeks,'
+                  // highlighted words: colour + a hand-drawn underline that draws itself in
+                  const accent = highlights[word]
                   return (
                     <span key={word + i} className="mr-[0.22em] inline-block overflow-hidden pb-[0.06em] align-bottom">
                       <motion.span
-                        className={`relative inline-block ${green ? 'text-moss' : ''}`}
+                        className="relative inline-block"
+                        style={accent ? { color: accent.color } : undefined}
                         initial={{ y: '110%' }}
                         animate={ready ? { y: 0 } : {}}
                         transition={{ duration: 1, delay: 0.2 + i * 0.05, ease }}
                       >
                         {word}
-                        {green && (
+                        {accent && (
                           <svg className="absolute -bottom-1 left-0 w-full overflow-visible" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden>
                             <motion.path
                               d="M2 7 C 25 2, 55 2, 98 6"
                               fill="none"
-                              stroke="rgb(31 74 56)"
+                              stroke={accent.color}
                               strokeWidth="2.5"
                               strokeLinecap="round"
                               initial={{ pathLength: 0 }}
                               animate={ready ? { pathLength: 1 } : {}}
-                              transition={{ duration: 0.9, delay: 1.1, ease }}
+                              transition={{ duration: 0.9, delay: accent.delay, ease }}
                             />
                           </svg>
                         )}

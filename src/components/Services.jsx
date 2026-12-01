@@ -42,7 +42,7 @@ function IsoBoard({ active, onPick }) {
       onPointerLeave={() => mx.set(0)}
     >
       {/* soft green glow under the board */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-moss/15 blur-[90px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-moss/40 blur-[90px]" />
 
       <motion.div
         className="absolute left-[56%] top-1/2"
@@ -54,7 +54,7 @@ function IsoBoard({ active, onPick }) {
         <div
           className="absolute -inset-16 rounded-[28px]"
           style={{
-            background: 'radial-gradient(rgb(var(--ink) / 0.14) 1.2px, transparent 1.2px) 0 0 / 22px 22px',
+            background: 'radial-gradient(rgb(var(--stone) / 0.16) 1.2px, transparent 1.2px) 0 0 / 22px 22px',
             maskImage: 'radial-gradient(closest-side, black 60%, transparent)',
             WebkitMaskImage: 'radial-gradient(closest-side, black 60%, transparent)',
           }}
@@ -80,13 +80,13 @@ function IsoBoard({ active, onPick }) {
                 {[4, 8, 12].map((d) => (
                   <span
                     key={d}
-                    className={`absolute inset-0 rounded-2xl transition-colors duration-300 ${on ? 'bg-ink' : 'bg-[#c9c6bd]'}`}
+                    className={`absolute inset-0 rounded-2xl transition-colors duration-300 ${on ? 'bg-[#0f2a1f]' : 'bg-[#9d9a92]'}`}
                     style={{ transform: `translateZ(-${d}px)` }}
                   />
                 ))}
                 {/* shadow cast on the floor, stretches when the tile lifts */}
                 <motion.span
-                  className="absolute inset-0 rounded-2xl bg-ink/20 blur-md"
+                  className="absolute inset-0 rounded-2xl bg-black/60 blur-md"
                   animate={{ opacity: on ? 1 : 0, x: on ? -30 : 0, y: on ? 30 : 0 }}
                   transition={{ duration: 0.4 }}
                   style={{ transform: 'translateZ(-50px)' }}
@@ -94,7 +94,7 @@ function IsoBoard({ active, onPick }) {
                 {/* tile face */}
                 <span
                   className={`absolute inset-0 flex flex-col justify-between rounded-2xl border p-4 transition-colors duration-300 ${
-                    on ? 'border-moss bg-moss text-stone' : 'border-line bg-[#f4f3ef] text-ink'
+                    on ? 'border-mint/40 bg-moss text-stone' : 'border-line bg-[#f4f3ef] text-ink'
                   }`}
                 >
                   <span className="flex items-center justify-between">
@@ -119,19 +119,19 @@ function IsoBoard({ active, onPick }) {
 function Detail({ active, setActive }) {
   const s = services[active]
   return (
-    <div className="rounded-3xl bg-sand p-7">
+    <div className="rounded-3xl bg-coal p-7 ring-1 ring-stone/10">
       <AnimatePresence mode="wait">
         <motion.div key={s.key} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35, ease }}>
           <div className="flex items-center gap-3">
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-moss text-stone">
               <Icon name={s.key} className="h-5 w-5" />
             </span>
-            <span className="text-sm font-medium text-moss">
+            <span className="text-sm font-medium text-mint">
               0{active + 1} / 0{services.length}
             </span>
           </div>
           <h3 className="mt-5 text-[1.45rem] font-semibold leading-tight">{s.service}</h3>
-          <p className="mt-3 text-[15px] leading-relaxed text-mute">{s.description}</p>
+          <p className="mt-3 text-[15px] leading-relaxed text-stone/60">{s.description}</p>
         </motion.div>
       </AnimatePresence>
       {/* little progress dots, also clickable */}
@@ -141,7 +141,7 @@ function Detail({ active, setActive }) {
             key={x.key}
             onClick={() => setActive(i)}
             aria-label={`Show ${x.service}`}
-            className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? 'w-8 bg-moss' : 'w-3 bg-line hover:bg-mute'}`}
+            className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? 'w-8 bg-mint' : 'w-3 bg-stone/20 hover:bg-stone/40'}`}
           />
         ))}
       </div>
@@ -160,14 +160,14 @@ function MobileList() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-30px' }}
           transition={{ duration: 0.6, delay: i * 0.04, ease }}
-          className="rounded-2xl border border-line bg-[#f4f3ef] p-5"
+          className="rounded-2xl border border-stone/10 bg-coal p-5"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold tracking-[0.14em] text-moss">{tags[s.key]}</span>
-            <Icon name={s.key} className="h-5 w-5 text-moss/70" />
+            <span className="text-[10px] font-semibold tracking-[0.14em] text-mint">{tags[s.key]}</span>
+            <Icon name={s.key} className="h-5 w-5 text-mint/70" />
           </div>
           <h3 className="mt-4 text-[1.15rem] font-semibold">{s.service}</h3>
-          <p className="mt-2 text-[14.5px] leading-relaxed text-mute">{s.description}</p>
+          <p className="mt-2 text-[14.5px] leading-relaxed text-stone/60">{s.description}</p>
         </motion.li>
       ))}
     </ul>
@@ -194,13 +194,14 @@ export default function Services() {
   }
 
   return (
-    <section id="services" className="mx-auto max-w-[1240px] px-5 pb-24 md:px-8 md:pb-36">
+    <section id="services" className="relative overflow-hidden rounded-[2rem] bg-ink text-stone md:rounded-[3rem]">
+      <div className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-32">
       {desktop ? (
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div>
-            <Kicker>What I do</Kicker>
+            <Kicker light>What I do</Kicker>
             <MaskText lines="Services" className="text-[2.1rem] font-semibold leading-none md:text-[2.5rem]" />
-            <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.2 }} className="mb-8 mt-5 max-w-md text-[15px] leading-relaxed text-mute">
+            <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.2 }} className="mb-8 mt-5 max-w-md text-[15px] leading-relaxed text-stone/60">
               {servicesIntro}
             </motion.p>
             <Detail active={active} setActive={pick} />
@@ -209,12 +210,13 @@ export default function Services() {
         </div>
       ) : (
         <>
-          <Kicker>What I do</Kicker>
+          <Kicker light>What I do</Kicker>
           <MaskText lines="Services" className="text-[2.1rem] font-semibold leading-none" />
-          <p className="mt-5 text-[15px] leading-relaxed text-mute">{servicesIntro}</p>
+          <p className="mt-5 text-[15px] leading-relaxed text-stone/60">{servicesIntro}</p>
           <MobileList />
         </>
       )}
+      </div>
     </section>
   )
 }

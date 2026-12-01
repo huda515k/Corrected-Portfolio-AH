@@ -53,7 +53,7 @@ function Card({ p, i, wide, onOpen }) {
 
 export default function Featured({ onOpen }) {
   return (
-    <section id="work" className="mx-auto max-w-[1240px] px-5 pb-20 md:px-8 md:pb-28">
+    <section id="work" className="mx-auto max-w-[1240px] px-5 pb-20 pt-24 md:px-8 md:pb-28 md:pt-32">
       <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <Kicker>Recent works</Kicker>
