@@ -6,11 +6,11 @@ const styles = {
   mossOnDark: 'bg-moss text-stone',
   ink: 'bg-ink text-stone',
   light: 'bg-stone text-ink',
-  outline: 'border border-ink text-ink',
+  outline: 'border border-ink text-ink hover:border-moss',
   outlineLight: 'border border-stone/40 text-stone',
 }
-const fills = { moss: 'bg-ink', mossOnDark: 'bg-mint', ink: 'bg-moss', light: 'bg-mint', outline: 'bg-ink', outlineLight: 'bg-stone' }
-const hoverText = { mossOnDark: 'group-hover:text-ink', outline: 'group-hover:text-stone', outlineLight: 'group-hover:text-ink' }
+const fills = { moss: 'bg-ink', mossOnDark: 'bg-mint', ink: 'bg-moss', light: 'bg-mint', outline: 'bg-moss', outlineLight: 'bg-stone' }
+const hoverText = { mossOnDark: 'hover:text-ink', outline: 'hover:text-stone', outlineLight: 'hover:text-ink' }
 
 export default function Button({ children, href, onClick, variant = 'moss', type, external, className = '', arrow = false, disabled }) {
   const Tag = href ? 'a' : 'button'

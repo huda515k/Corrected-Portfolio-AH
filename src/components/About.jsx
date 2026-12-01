@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { motion, useInView, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { profile, skills } from '../data/portfolio'
 import { Kicker, Rise, ease } from './Reveal'
 
@@ -27,20 +27,26 @@ function Word({ p, range, children }) {
   )
 }
 
-/* Pill whose background fills up to the skill level */
-function SkillPill({ name, level, i }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true })
+/* Outlined pill. On hover (or keyboard focus / tap) green slides in up to the
+   skill level, and the label turns light only over the green part. */
+function SkillPill({ name, level }) {
+  const label = `${name} · ${level}%`
   return (
-    <div ref={ref} className="relative overflow-hidden rounded-full border border-ink/80 px-5 py-2.5 text-sm">
-      <motion.span
-        className="absolute inset-y-0 left-0 bg-moss"
-        initial={{ width: 0 }}
-        animate={inView ? { width: `${level}%` } : {}}
-        transition={{ duration: 1.6, delay: 0.3 + i * 0.15, ease }}
-      />
-      <span className="relative mix-blend-difference text-stone">
-        {name} · {level}%
+    <div
+      tabIndex={0}
+      style={{ '--fill': `${level}%`, '--rest': `${100 - level}%` }}
+      className="group relative cursor-default overflow-hidden rounded-full border border-ink/80 px-5 py-2.5 text-sm outline-none"
+    >
+      {/* green fill: 0 width normally, grows to the skill level on hover */}
+      <span className="absolute inset-y-0 left-0 w-0 bg-moss transition-[width] duration-700 ease-out group-hover:w-[var(--fill)] group-focus-visible:w-[var(--fill)]" />
+      {/* dark label, always visible */}
+      <span className="relative text-ink">{label}</span>
+      {/* light copy of the label, clipped so it only shows on top of the green */}
+      <span
+        aria-hidden
+        className="absolute inset-0 flex items-center px-5 text-stone transition-[clip-path] duration-700 ease-out [clip-path:inset(0_100%_0_0)] group-hover:[clip-path:inset(0_var(--rest)_0_0)] group-focus-visible:[clip-path:inset(0_var(--rest)_0_0)]"
+      >
+        {label}
       </span>
     </div>
   )
@@ -96,8 +102,8 @@ export default function About() {
           <div className="mt-10">
             <p className="mb-4 text-sm font-medium">My skills</p>
             <div className="flex flex-wrap gap-2.5">
-              {skills.map((s, i) => (
-                <SkillPill key={s.name} {...s} i={i} />
+              {skills.map((s) => (
+                <SkillPill key={s.name} {...s} />
               ))}
             </div>
           </div>

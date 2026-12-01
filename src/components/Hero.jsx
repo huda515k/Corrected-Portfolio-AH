@@ -21,7 +21,7 @@ export default function Hero({ ready, onOpen }) {
           >
             <span className="relative grid h-7 w-7 place-items-center overflow-hidden rounded-full bg-moss font-display text-[10px] font-bold text-stone">
               AH
-              <img src={profile.photo} alt="" className="absolute inset-0 h-full w-full object-cover" onError={(e) => (e.currentTarget.style.display = 'none')} />
+              <img src={profile.photo} alt="" className="absolute inset-0 h-full w-full bg-moss object-cover object-top" onError={(e) => (e.currentTarget.style.display = 'none')} />
             </span>
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-moss/60" />
@@ -75,7 +75,7 @@ export default function Hero({ ready, onOpen }) {
             transition={{ duration: 0.9, delay: 0.75, ease }}
             className="mt-7 max-w-[30rem] text-[17px] leading-relaxed text-mute"
           >
-            I'm Abdul Hafeez. For 7+ years I've built websites, mobile apps, SaaS platforms and AI-driven MVPs for founders in the US, UK and beyond.
+            I'm Abdul Hafeez. For 7+ years I've built websites, mobile apps, SaaS platforms and AI-driven MVPs for founders across the globe.
           </motion.p>
 
           <motion.div
