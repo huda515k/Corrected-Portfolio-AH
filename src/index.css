@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------
+   THEME — Stone & Racing Green. Change these to re-skin the site.
+   ------------------------------------------------------------ */
+:root {
+  /* colours are R G B channels so Tailwind opacity (bg-ink/20) works */
+  --stone: 236 235 230; /* #ecebe6 page background       */
+  --sand: 226 224 217;  /* #e2e0d9 soft panels           */
+  --clay: 217 214 205;  /* #d9d6cd image wells           */
+  --line: 201 198 189;  /* #c9c6bd hairlines             */
+  --ink: 18 20 22;      /* #121416 text / dark band      */
+  --mute: 92 97 95;     /* #5c615f secondary text        */
+  --moss: 31 74 56;     /* #1f4a38 racing green accent   */
+  --mint: 143 185 162;  /* #8fb9a2 green on dark         */
+  --coal: 26 29 31;     /* #1a1d1f dark panels           */
+}
+
+html { background: rgb(var(--stone)); color: rgb(var(--ink)); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  background: rgb(var(--stone));
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: rgb(var(--moss)); color: rgb(var(--stone)); }
+
+h1, h2, h3, h4 { font-family: 'Archivo', system-ui, sans-serif; letter-spacing: -0.025em; }
+
+:focus-visible { outline: 2px solid rgb(var(--moss)); outline-offset: 3px; border-radius: 6px; }
+
+/* very soft paper texture over the page */
+.paper {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.43 0 0 0 0 0.38 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* image placeholder before real screenshots exist */
+.img-fallback {
+  background:
+    linear-gradient(135deg, rgba(31, 74, 56, 0.1), transparent 60%),
+    repeating-linear-gradient(45deg, transparent 0 14px, rgba(18, 20, 22, 0.035) 14px 15px),
+    rgb(var(--clay));
+}
+
+/* subtle moving ticker */
+.ticker { display: flex; width: max-content; animation: ticker 40s linear infinite; }
+.ticker:hover { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* underline that draws in from the left on hover */
+.link-u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.link-u:hover { background-size: 100% 1px; }
+
+/* inputs with floating labels */
+.float-field { position: relative; }
+.float-field input, .float-field textarea {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #3a3f3c;
+  padding: 1.6rem 0 0.7rem;
+  color: rgb(var(--stone));
+  font-size: 1rem;
+  outline: none;
+  resize: none;
+  transition: border-color 0.3s;
+}
+.float-field label {
+  position: absolute;
+  left: 0;
+  top: 1.55rem;
+  font-size: 1rem;
+  color: #8a908c;
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s;
+}
+.float-field input:focus ~ label,
+.float-field input:not(:placeholder-shown) ~ label,
+.float-field textarea:focus ~ label,
+.float-field textarea:not(:placeholder-shown) ~ label { transform: translateY(-1.35rem) scale(0.78); color: rgb(var(--mint)); }
+.float-field .bar { position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; background: rgb(var(--mint)); transform: scaleX(0); transform-origin: left; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.float-field input:focus ~ .bar, .float-field textarea:focus ~ .bar { transform: scaleX(1); }
+.float-field textarea { padding-top: 1.6rem; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: rgb(var(--stone)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 10px; border: 3px solid rgb(var(--stone)); }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--moss)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
