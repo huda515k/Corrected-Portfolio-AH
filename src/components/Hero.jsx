@@ -7,10 +7,11 @@ import { ease } from './Reveal'
 
 const words = 'Concept to working AI product, in weeks, not months.'.split(' ')
 
-// words that get colour + an underline. weeks = green (good), months = red (bad)
+// words that get colour + a hand-drawn line that draws itself in.
+// weeks = green with an underline, months = red and struck through
 const highlights = {
-  'weeks,': { color: 'rgb(31 74 56)', delay: 1.1 },
-  'months.': { color: '#b23a2c', delay: 1.5 },
+  'weeks,': { color: 'rgb(31 74 56)', delay: 1.1, line: 'under' },
+  'months.': { color: '#b23a2c', delay: 1.5, line: 'strike' },
 }
 
 export default function Hero({ ready, onOpen }) {
@@ -56,12 +57,17 @@ export default function Hero({ ready, onOpen }) {
                       >
                         {word}
                         {accent && (
-                          <svg className="absolute -bottom-1 left-0 w-full overflow-visible" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden>
+                          <svg
+                            className={`absolute left-0 w-full overflow-visible ${accent.line === 'strike' ? 'top-[52%] h-[0.12em] -translate-y-1/2' : '-bottom-1'}`}
+                            viewBox="0 0 100 10"
+                            preserveAspectRatio="none"
+                            aria-hidden
+                          >
                             <motion.path
-                              d="M2 7 C 25 2, 55 2, 98 6"
+                              d={accent.line === 'strike' ? 'M0 6 C 30 3, 65 7, 100 4' : 'M2 7 C 25 2, 55 2, 98 6'}
                               fill="none"
                               stroke={accent.color}
-                              strokeWidth="2.5"
+                              strokeWidth={accent.line === 'strike' ? 6 : 2.5}
                               strokeLinecap="round"
                               initial={{ pathLength: 0 }}
                               animate={ready ? { pathLength: 1 } : {}}
